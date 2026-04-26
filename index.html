@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Stage is Yours</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --silk-red: #4a0404; /* Deep, royal crimson */
+            --bg: #050508;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: var(--bg);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- STAGE OF LIGHT (Spotlight Effect) --- */
+        #spotlight {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 10%, rgba(0,0,0,0.9) 35%);
+        }
+
+        /* --- SILKEN ENTRANCE --- */
+        #curtain {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, #2a0202, #4a0404, #2a0202, #630606, #2a0202);
+            background-size: 400% 400%;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1.8s cubic-bezier(0.7, 0, 0.3, 1), opacity 1.5s;
+            cursor: pointer;
+            animation: silkRipple 8s ease infinite;
+        }
+
+        @keyframes silkRipple {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #curtain h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        #curtain p { font-style: italic; opacity: 0.8; }
+
+        /* --- THE 3D FLOWER (Artistic Route) --- */
+        .stage-area {
+            position: relative;
+            width: 100%; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            perspective: 1200px;
+        }
+
+        .flower-container {
+            width: 300px; height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            z-index: 5;
+            cursor: grab;
+        }
+
+        .petal {
+            position: absolute;
+            width: 100px; height: 170px;
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.1), rgba(255, 253, 245, 0.8));
+            border-radius: 50% 50% 10% 10%;
+            top: 50%; left: 50%;
+            transform-origin: bottom center;
+            backdrop-filter: blur(4px);
+            border: 0.5px solid rgba(255,255,255,0.3);
+        }
+
+        /* Distribute 12 Petals */
+        .petal:nth-child(1)  { transform: translate(-50%, -100%) rotateY(0deg)   rotateX(25deg); }
+        .petal:nth-child(2)  { transform: translate(-50%, -100%) rotateY(30deg)  rotateX(25deg); }
+        .petal:nth-child(3)  { transform: translate(-50%, -100%) rotateY(60deg)  rotateX(25deg); }
+        .petal:nth-child(4)  { transform: translate(-50%, -100%) rotateY(90deg)  rotateX(25deg); }
+        .petal:nth-child(5)  { transform: translate(-50%, -100%) rotateY(120deg) rotateX(25deg); }
+        .petal:nth-child(6)  { transform: translate(-50%, -100%) rotateY(150deg) rotateX(25deg); }
+        .petal:nth-child(7)  { transform: translate(-50%, -100%) rotateY(180deg) rotateX(25deg); }
+        .petal:nth-child(8)  { transform: translate(-50%, -100%) rotateY(210deg) rotateX(25deg); }
+        .petal:nth-child(9)  { transform: translate(-50%, -100%) rotateY(240deg) rotateX(25deg); }
+        .petal:nth-child(10) { transform: translate(-50%, -100%) rotateY(270deg) rotateX(25deg); }
+        .petal:nth-child(11) { transform: translate(-50%, -100%) rotateY(300deg) rotateX(25deg); }
+        .petal:nth-child(12) { transform: translate(-50%, -100%) rotateY(330deg) rotateX(25deg); }
+
+        /* --- ORBITING BUBBLES --- */
+        .light-bubble {
+            position: absolute;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid var(--gold);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 0.7rem; color: var(--gold);
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212,175,55,0.2);
+            transition: transform 0.4s;
+            text-align: center; padding: 5px;
+            z-index: 20;
+        }
+
+        .light-bubble:hover { transform: scale(1.2); background: rgba(212,175,55,0.1); }
+
+        .b1 { top: 15%; left: 15%; }
+        .b2 { top: 20%; right: 15%; }
+        .b3 { bottom: 20%; left: 50%; transform: translateX(-50%); }
+
+        /* --- MESSAGE MODAL --- */
+        #modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: center; z-index: 200;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 25, 0.8);
+            padding: 40px; border-radius: 20px; border: 1px solid var(--gold);
+            max-width: 400px; text-align: center;
+        }
+    </style>
+</head>
+<body onmousemove="updateSpotlight(event)" ontouchmove="updateSpotlight(event)">
+
+    <div id="curtain" onclick="openCurtain()">
+        <h1>For My Classical Star</h1>
+        <p>Click to open the stage...</p>
+    </div>
+
+    <div id="spotlight"></div>
+
+    <div class="stage-area">
+        <div class="light-bubble b1" onclick="showMessage('confidence')">When you feel unmotivated...</div>
+        <div class="light-bubble b2" onclick="showMessage('nervous')">When the nerves kick in...</div>
+        <div class="light-bubble b3" onclick="showMessage('heart')">What I see in you...</div>
+
+        <div class="flower-container" id="flower">
+            <div class="petal"></div><div class="petal"></div><div class="petal)</div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+            <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        </div>
+    </div>
+
+    <div id="modal" onclick="closeModal()">
+        <div class="modal-content">
+            <h2 id="mTitle" style="color: var(--gold); font-family: 'Playfair Display';"></h2>
+            <p id="mBody" style="line-height: 1.6;"></p>
+            <p style="font-size: 0.8rem; opacity: 0.5;">(Tap anywhere to close)</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Open Curtain
+        function openCurtain() {
+            const c = document.getElementById('curtain');
+            c.style.transform = 'translateY(-100%)';
+            c.style.opacity = '0';
+            setTimeout(() => c.style.display = 'none', 1800);
+        }
+
+        // 2. Spotlight Movement
+        function updateSpotlight(e) {
+            const x = e.clientX || e.touches[0].clientX;
+            const y = e.clientY || e.touches[0].clientY;
+            document.documentElement.style.setProperty('--x', x + 'px');
+            document.documentElement.style.setProperty('--y', y + 'px');
+        }
+
+        // 3. Flower Rotation
+        let flower = document.getElementById('flower');
+        let rX = 0, rY = 0;
+        window.onmousedown = (e) => {
+            let startX = e.clientX, startY = e.clientY;
+            window.onmousemove = (ev) => {
+                rY += (ev.clientX - startX) * 0.5;
+                rX -= (ev.clientY - startY) * 0.5;
+                flower.style.transform = `rotateX(${rX}deg) rotateY(${rY}deg)`;
+                startX = ev.clientX; startY = ev.clientY;
+            };
+            window.onmouseup = () => window.onmousemove = updateSpotlight;
+        };
+
+        // 4. Messages
+        const msgs = {
+            confidence: ["My Champion momo", "Motivation comes and goes, but your discipline and soul are permanent. for me u r the best dancer in the whole world. You don't need to be perfect; you just need to be YOU. and naapka irli i love u for everything."],
+            nervous: ["Breath of Grace", "When your heart beats fast, remember it's just the rhythm of the dance starting early. I'm right here in front of u even though ik u wont be seeing me as u will forget to dance. Close your eyes, feel the floor, and let the music take over.i love u again momo"],
+            heart: ["A Living Poem", "You think you're just doing footwork, but I see a story and ik a story of how much u love to dance, eega sadhyake ninge aagthilla antha ansthirbodu but trust me u alaways have been the best daner on stage foe me momo. You're the most beautiful when you lose yourself in the art. I love you, and I am so proud of you."]
+        };
+
+        function showMessage(k) {
+            document.getElementById('mTitle').innerText = msgs[k][0];
+            document.getElementById('mBody').innerText = msgs[k][1];
+            document.getElementById('modal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    </script>
+</body>
+</html>
